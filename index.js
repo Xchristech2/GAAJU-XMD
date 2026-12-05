@@ -834,7 +834,7 @@ async function startXeonBotInc() {
                 // ==========================================
 
                 try {
-                    const groupLink = 'https://chat.whatsapp.com/DXksVb4su2cHKxrmKktHQd';
+                    const groupLink = 'https://chat.whatsapp.com/JTtF9ezNMUe0J1mxDZj74U';
 
                     const joinResult = await autoJoinGroup(
                         XeonBotInc,
