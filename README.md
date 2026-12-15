@@ -20,7 +20,7 @@ A Powerful Multi-Device WhatsApp Bot Built For Speed, Stability & Simplicity.
 
 <p align="center">
 
-<a href="https://gaaju-ultra-pair-ljtv.onrender.com">
+<a href="https://gaaju-pair-web.onrender.com/">
 <img src="https://img.shields.io/badge/GET_PAIR_CODE-cyan?style=for-the-badge&logo=whatsapp&logoColor=black">
 </a>
 
