@@ -1,5 +1,8 @@
 const axios = require('axios');
 
+const SEARCH_API = 'https://api-abztech.apps.mistral.run/search/yts2';
+const DOWNLOAD_API = 'https://api-abztech.apps.mistral.run/download/ytmp3';
+
 async function playCommand(sock, chatId, message) {
     try {
         const text = message.message?.conversation || message.message?.extendedTextMessage?.text || '';
@@ -20,7 +23,7 @@ async function playCommand(sock, chatId, message) {
             urlYt = searchQuery;
         } else {
             const searchRes = await axios.get(
-                `https://api-abztech.apps.mistral.run/search/yts2?search=${encodeURIComponent(searchQuery)}`,
+                `${SEARCH_API}?search=${encodeURIComponent(searchQuery)}`,
                 { timeout: 30000 }
             );
 
@@ -40,23 +43,22 @@ async function playCommand(sock, chatId, message) {
             text: "*Please wait your download is in progress*"
         });
 
-        // Fetch audio from the download API
         const response = await axios.get(
-            `https://apis-keith.vercel.app/download/dlmp3?url=${encodeURIComponent(urlYt)}`,
+            `${DOWNLOAD_API}?url=${encodeURIComponent(urlYt)}`,
             { timeout: 30000 }
         );
 
         const data = response.data;
-        if (!data?.status || !data?.result?.downloadUrl) {
+
+        const audioUrl = data?.downloadUrl || data?.download?.downloadUrl;
+        if (!data?.status || !audioUrl) {
             return await sock.sendMessage(chatId, {
                 text: "*Failed to fetch audio from the API. Please try again later.*"
             });
         }
 
-        const audioUrl = data.result.downloadUrl;
-        const title = data.result.title || videoTitle;
+        const title = data?.title || data?.download?.title || videoTitle;
 
-        // Download to buffer for reliable WhatsApp sending
         const audioResponse = await axios.get(audioUrl, {
             responseType: 'arraybuffer',
             timeout: 60000,
