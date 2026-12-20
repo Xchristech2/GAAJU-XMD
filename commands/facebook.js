@@ -115,7 +115,7 @@ async function facebookCommand(sock, chatId, message) {
             },
             mimetype: 'video/mp4',
             fileName: `${fileName}.mp4`,
-            caption: `*${title}*\n\n🎞 Quality: ${videoData.quality}\n📦 Size: ${videoData.filesize}\n\n> *_Downloaded by EliteProTech_*`
+            caption: `*${title}*\n\n🎞 Quality: ${videoData.quality}\n📦 Size: ${videoData.filesize}\n\n> *_Downloaded by GAAJU-XMD_*`
         }, { quoted: message });
 
     } catch (error) {
