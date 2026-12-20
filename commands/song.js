@@ -68,9 +68,9 @@ async function songCommand(sock, chatId, message) {
             }, { quoted: message });
         }
 
-        let video;
-
         const isYoutubeUrl = /^(https?:\/\/)?(www\.|m\.)?(youtube\.com|youtu\.be)\/.+/i.test(query);
+
+        let video;
 
         if (isYoutubeUrl) {
             video = {
@@ -91,13 +91,23 @@ async function songCommand(sock, chatId, message) {
             video = search.videos[0];
         }
 
-        await sock.sendMessage(chatId, {
-            text: `🎵 Downloading: *${video.title}*\n⏱ Duration: ${video.timestamp || 'Unknown'}`
-        }, { quoted: message });
-
         const audioData = await getAudioDownload(video.url);
 
-        const fileName = (audioData.title || video.title || 'song')
+        const title = audioData.title || video.title || 'song';
+        const thumbnail = audioData.thumbnail || video.thumbnail;
+
+        if (thumbnail) {
+            await sock.sendMessage(chatId, {
+                image: { url: thumbnail },
+                caption: `🎵 Downloading: *${title}*\n⏱ Duration: ${video.timestamp || 'Unknown'}`
+            }, { quoted: message });
+        } else {
+            await sock.sendMessage(chatId, {
+                text: `🎵 Downloading: *${title}*\n⏱ Duration: ${video.timestamp || 'Unknown'}`
+            }, { quoted: message });
+        }
+
+        const fileName = title
             .replace(/[<>:"/\\|?*\x00-\x1F]/g, '')
             .replace(/\s+/g, ' ')
             .trim()
