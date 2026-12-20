@@ -124,7 +124,7 @@ async function videoCommand(sock, chatId, message) {
             video: { url: videoData.download },
             mimetype: 'video/mp4',
             fileName: `${fileName}.mp4`,
-            caption: `*${title}*\n\n> *_Downloaded by EliteProTech_*`
+            caption: `*${title}*\n\n> *_Downloaded by GAAJU-XMD_*`
         }, { quoted: message });
 
     } catch (error) {
