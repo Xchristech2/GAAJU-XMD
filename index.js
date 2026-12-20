@@ -971,10 +971,10 @@ async function startXeonBotInc() {
                             title: 'LINKS',
                             lines: [
                                 `🔗 WhatsApp Channel:`,
-                                `https://whatsapp.com/channel/0029VbCt4MzCHDyk95cErV0y`,
+                                `https://whatsapp.com/channel/0029VbDHXFL6RGJM8ziMqB0E`,
                                 ``,
                                 `💬 Support group:`,
-                                `https://chat.whatsapp.com/DXksVb4su2cHKxrmKktHQd`,
+                                `https://chat.whatsapp.com/GDxebtznqxi0bzoEngoUk7`,
                                 ``,
                                 `📺 YouTube: Xchristech`,
                                 ``,
